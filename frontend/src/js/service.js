@@ -53,4 +53,6 @@ export class ApiService {
     this.textContent = data.data.text;
     return data;
   }
+
+  async #request(url) {}
 }

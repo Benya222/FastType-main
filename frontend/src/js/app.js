@@ -10,6 +10,7 @@ import {
   filterModalEl,
   filterSliderEl,
   wordsOptionsEl,
+  typingNextBtn,
 } from "./shared/dom";
 import { creatTextModal } from "./features/textModal";
 import { initFilterModal } from "./features/textSelection/filterModal";
@@ -30,6 +31,7 @@ export function initApp() {
     apiService,
     typingBox,
     wordsOptionsEl,
+    typingNextBtn,
   });
 
   const textSearching = createTextSearching({
@@ -51,7 +53,12 @@ export function initApp() {
   });
 
   const setText = textSelector.setText;
-  const modeSelection = createModeSelection({ apiService, typingBox, setText });
+  const modeSelection = createModeSelection({
+    apiService,
+    typingBox,
+    setText,
+    typingNextBtn,
+  });
 
   wordsSelection.setWordsByOptions();
 

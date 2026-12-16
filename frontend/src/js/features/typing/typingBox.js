@@ -10,6 +10,7 @@ export class TypingBox {
   constructor() {
     this.contentDisplay = document.getElementById("textDisplay");
     this.userInput = document.getElementById("userInput");
+    this.startBtn = document.getElementById("typingStartBtn");
 
     this.wordsCounter = document.getElementById("wordsCounter");
     this.typedWords = document.getElementById("typedWords");
@@ -21,6 +22,7 @@ export class TypingBox {
     this.startTime = null;
     this.spentTime = null;
 
+    this.startBtn.addEventListener("click", this.onStartClick);
     this.userInput.addEventListener("input", this.handleUserInput);
     this.userInput.addEventListener("keydown", (evt) => {
       if (evt.key === "Backspace" || evt.key === "Delete") {
@@ -53,6 +55,11 @@ export class TypingBox {
     this.chars[0]?.classList.add("char-current");
   }
 
+  onStartClick = (evt) => {
+    evt.stopPropagation();
+    this.enableFocusMode();
+  };
+
   handleUserInput = () => {
     const typed = this.userInput.value;
     const currentPosition = typed.length - 1;
@@ -69,10 +76,6 @@ export class TypingBox {
       } else {
         this.typedWords.textContent = 0;
       }
-    }
-
-    if (typed.length > 0) {
-      this.enableFocusMode();
     }
 
     currentSpan.className = "";
@@ -138,7 +141,6 @@ export class TypingBox {
     this.contentDisplay.style.transform = "translateY(0)";
 
     this.userInput.value = "";
-    this.userInput.readOnly = false;
 
     this.startTime = null;
     this.spentTime = null;
@@ -157,23 +159,26 @@ export class TypingBox {
     this.content = this.#content;
   }
 
-  enableFocusMode() {
-    document.body.classList.add("focus-mode");
+  enableFocusMode = () => {
+    document.body.setAttribute("class", "focus-mode");
+    this.userInput.readOnly = false;
+    this.focus();
     document.addEventListener("click", this.handleDocumentClick);
-
     this.wordsCounter.hidden = false;
-  }
+  };
 
   disableFocusMode() {
     document.body.classList.remove("focus-mode");
     document.removeEventListener("click", this.handleDocumentClick);
 
+    this.userInput.readOnly = true;
     this.wordsCounter.hidden = true;
   }
 
   handleDocumentClick = (evt) => {
     if (!evt.target.closest(".typing__box")) {
       this.disableFocusMode();
+      this.content = this.#content;
     }
   };
 

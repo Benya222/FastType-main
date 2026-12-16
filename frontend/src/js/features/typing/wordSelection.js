@@ -4,6 +4,7 @@ export function createWordsSelection({
   apiService,
   typingBox,
   wordsOptionsEl,
+  typingNextBtn,
 }) {
   let wordsController = null;
 
@@ -42,6 +43,7 @@ export function createWordsSelection({
 
       setWordsByOptions();
     });
+    typingNextBtn.addEventListener("click", setWordsByOptions);
   }
 
   return { initWordsSelection, setWordsByOptions };

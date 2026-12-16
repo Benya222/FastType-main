@@ -1,4 +1,9 @@
-import { countCpm, countAccuracy, countScore, formatTime } from "./utils";
+import {
+  countCpm,
+  countAccuracy,
+  countScore,
+  formatTime,
+} from "../../shared/utils";
 
 export class TypingBox {
   #content;

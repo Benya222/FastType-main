@@ -1,0 +1,83 @@
+@use "../abstracts/variables" as v;
+
+%toast-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translate(-50%, -100%);
+
+  display: flex;
+  gap: 16px;
+  align-items: center;
+
+  opacity: 0;
+
+  width: 610px;
+  padding: 32px 45px;
+  border-radius: 20px;
+
+  z-index: 999;
+
+  color: v.getColor("white");
+  transition:
+    transform 300ms ease,
+    opacity 300ms ease;
+
+  &.success {
+    @extend %toast-show;
+    background-color: v.getColor(success);
+  }
+
+  &.error {
+    @extend %toast-show;
+    background-color: v.getColor(error);
+  }
+
+  &.info {
+    @extend %toast-show;
+    color: v.getColor(primary);
+    background-color: v.getColor(secondary);
+  }
+
+  &__icon {
+    width: 68px;
+    height: 68px;
+    fill: currentColor;
+  }
+
+  &__msg {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0%;
+
+    text-align: center;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+}
+
+.toast-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  color: inherit;
+
+  background-color: transparent;
+
+  &__icon {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+  }
+}

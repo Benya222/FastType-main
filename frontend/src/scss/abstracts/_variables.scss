@@ -11,6 +11,8 @@ $colors: (
   "bg": #e6faf8,
   "bgTranp": #e6faf899,
   "danger": #ed6565,
+  "success": #4abeb5,
+  "error": #ff5959,
 );
 
 @function getColor($key) {
